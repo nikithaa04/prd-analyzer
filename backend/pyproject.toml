@@ -1,0 +1,13 @@
+[project]
+name = "prd-analyzer-backend"
+version = "0.1.0"
+description = "AI-powered PRD analysis backend using Claude"
+requires-python = ">=3.10"
+dependencies = [
+    "pygls>=1.3.0",
+    "anthropic>=0.39.0",
+    "pydantic>=2.5.0",
+]
+
+[project.scripts]
+prd-server = "server.main:main"

@@ -1,0 +1,87 @@
+{
+  "name": "prd-analyzer",
+  "displayName": "PRD Analyzer",
+  "description": "AI-powered PRD quality analyzer that detects missing sections, vague language, and suggests improvements using Claude",
+  "version": "0.1.0",
+  "publisher": "nikitha",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "prdAnalyzer.analyzePRD",
+        "title": "PRD Analyzer: Analyze Current Document"
+      },
+      {
+        "command": "prdAnalyzer.generateSection",
+        "title": "PRD Analyzer: Generate Missing Section"
+      },
+      {
+        "command": "prdAnalyzer.suggestMetrics",
+        "title": "PRD Analyzer: Suggest Success Metrics"
+      }
+    ],
+    "configuration": {
+      "title": "PRD Analyzer",
+      "properties": {
+        "prdAnalyzer.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Path to Python interpreter"
+        },
+        "prdAnalyzer.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic API key for Claude-powered suggestions"
+        },
+        "prdAnalyzer.enableAISuggestions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI-powered suggestions (requires API key)"
+        },
+        "prdAnalyzer.analysisDelay": {
+          "type": "number",
+          "default": 1000,
+          "description": "Delay in ms before re-analyzing after edits"
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "markdown",
+        "extensions": [".md", ".prd"],
+        "aliases": ["PRD", "Product Requirements Document"]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}
